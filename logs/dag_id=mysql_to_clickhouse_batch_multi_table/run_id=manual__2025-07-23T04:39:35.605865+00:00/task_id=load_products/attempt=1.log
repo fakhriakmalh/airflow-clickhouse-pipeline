@@ -1,0 +1,95 @@
+[2025-07-23T04:39:39.033+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-07-23T04:39:39.062+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:39:35.605865+00:00 [queued]>
+[2025-07-23T04:39:39.071+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:39:35.605865+00:00 [queued]>
+[2025-07-23T04:39:39.072+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-07-23T04:39:39.089+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_products> on 2025-07-23 04:39:35.605865+00:00
+[2025-07-23T04:39:39.097+0000] {standard_task_runner.py:64} INFO - Started process 1021 to run task
+[2025-07-23T04:39:39.103+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'mysql_to_clickhouse_batch_multi_table', 'load_products', 'manual__2025-07-23T04:39:35.605865+00:00', '--job-id', '86', '--raw', '--subdir', 'DAGS_FOLDER/mysql_to_clickhouse_batch.py', '--cfg-path', '/tmp/tmph2rypxcb']
+[2025-07-23T04:39:39.106+0000] {standard_task_runner.py:91} INFO - Job 86: Subtask load_products
+[2025-07-23T04:39:39.176+0000] {task_command.py:426} INFO - Running <TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:39:35.605865+00:00 [running]> on host db46c2cef042
+[2025-07-23T04:39:39.301+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='mysql_to_clickhouse_batch_multi_table' AIRFLOW_CTX_TASK_ID='load_products' AIRFLOW_CTX_EXECUTION_DATE='2025-07-23T04:39:35.605865+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-23T04:39:35.605865+00:00'
+[2025-07-23T04:39:39.303+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-07-23T04:39:39.364+0000] {logging_mixin.py:188} INFO - Loading data for products into ClickHouse.
+[2025-07-23T04:39:39.376+0000] {base.py:84} INFO - Using connection ID 'clickhouse-conn' for task execution.
+[2025-07-23T04:39:39.377+0000] {logging_mixin.py:188} INFO - [['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'], ['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'], ['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at']]
+[2025-07-23T04:39:39.378+0000] {logging_mixin.py:188} INFO - INSERT INTO products VALUES [['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'], ['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'], ['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at']]
+[2025-07-23T04:39:39.395+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-07-23T04:39:39.396+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/mysql_to_clickhouse_batch.py", line 60, in load_parquet_to_clickhouse
+    client.execute(query)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 382, in execute
+    rv = self.process_ordinary_query(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 580, in process_ordinary_query
+    return self.receive_result(with_column_types=with_column_types,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 212, in receive_result
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/result.py", line 50, in get_result
+    for packet in self.packet_generator:
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 228, in packet_generator
+    packet = self.receive_packet()
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 245, in receive_packet
+    raise packet.exception
+clickhouse_driver.errors.ServerException: Code: 27.
+DB::Exception: Cannot parse input: expected '(' before: '[[\'id\', \'name\', \'description\', \'price\', \'cost_price\', \'created_at\', \'updated_at\'], [\'id\', \'name\', \'description\', \'price\', \'cost_price\', \'created_at\', \'updated_a':  at row 0: While executing ValuesBlockInputFormat. Stack trace:
+
+0. DB::Exception::Exception(DB::Exception::MessageMasked&&, int, bool) @ 0x000000000f2f307b
+1. DB::Exception::Exception(PreformattedMessage&&, int) @ 0x0000000009c7de6c
+2. DB::Exception::Exception<String&>(int, FormatStringHelperImpl<std::type_identity<String&>::type>, String&) @ 0x0000000009c93f0b
+3. DB::throwAtAssertionFailed(char const*, DB::ReadBuffer&) @ 0x000000000f3cbd3d
+4. DB::ValuesBlockInputFormat::read() @ 0x0000000014c4336e
+5. DB::IInputFormat::generate() @ 0x0000000014a11536
+6. DB::ISource::tryGenerate() @ 0x00000000149ea35e
+7. DB::ISource::work() @ 0x00000000149e9f67
+8. DB::ExecutionThreadContext::executeTask() @ 0x0000000014a063f6
+9. DB::PipelineExecutor::executeStepImpl(unsigned long, std::atomic<bool>*) @ 0x00000000149f9e03
+10. DB::PipelineExecutor::execute(unsigned long, bool) @ 0x00000000149f8905
+11. void std::__function::__policy_invoker<void ()>::__call_impl[abi:ne190107]<std::__function::__default_alloc_func<ThreadFromGlobalPoolImpl<true, true>::ThreadFromGlobalPoolImpl<DB::CompletedPipelineExecutor::execute()::$_0>(DB::CompletedPipelineExecutor::execute()::$_0&&)::'lambda'(), void ()>>(std::__function::__policy_storage const*) @ 0x00000000149f7a71
+12. ThreadPoolImpl<std::thread>::ThreadFromThreadPool::worker() @ 0x000000000f428ecf
+13. void* std::__thread_proxy[abi:ne190107]<std::tuple<std::unique_ptr<std::__thread_struct, std::default_delete<std::__thread_struct>>, void (ThreadPoolImpl<std::thread>::ThreadFromThreadPool::*)(), ThreadPoolImpl<std::thread>::ThreadFromThreadPool*>>(void*) @ 0x000000000f43019a
+14. ? @ 0x00007f8e98683ac3
+15. ? @ 0x00007f8e98715850
+
+[2025-07-23T04:39:39.412+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=mysql_to_clickhouse_batch_multi_table, task_id=load_products, run_id=manual__2025-07-23T04:39:35.605865+00:00, execution_date=20250723T043935, start_date=20250723T043939, end_date=20250723T043939
+[2025-07-23T04:39:39.425+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 86 for task load_products (Code: 27.
+DB::Exception: Cannot parse input: expected '(' before: '[[\'id\', \'name\', \'description\', \'price\', \'cost_price\', \'created_at\', \'updated_at\'], [\'id\', \'name\', \'description\', \'price\', \'cost_price\', \'created_at\', \'updated_a':  at row 0: While executing ValuesBlockInputFormat. Stack trace:
+
+0. DB::Exception::Exception(DB::Exception::MessageMasked&&, int, bool) @ 0x000000000f2f307b
+1. DB::Exception::Exception(PreformattedMessage&&, int) @ 0x0000000009c7de6c
+2. DB::Exception::Exception<String&>(int, FormatStringHelperImpl<std::type_identity<String&>::type>, String&) @ 0x0000000009c93f0b
+3. DB::throwAtAssertionFailed(char const*, DB::ReadBuffer&) @ 0x000000000f3cbd3d
+4. DB::ValuesBlockInputFormat::read() @ 0x0000000014c4336e
+5. DB::IInputFormat::generate() @ 0x0000000014a11536
+6. DB::ISource::tryGenerate() @ 0x00000000149ea35e
+7. DB::ISource::work() @ 0x00000000149e9f67
+8. DB::ExecutionThreadContext::executeTask() @ 0x0000000014a063f6
+9. DB::PipelineExecutor::executeStepImpl(unsigned long, std::atomic<bool>*) @ 0x00000000149f9e03
+10. DB::PipelineExecutor::execute(unsigned long, bool) @ 0x00000000149f8905
+11. void std::__function::__policy_invoker<void ()>::__call_impl[abi:ne190107]<std::__function::__default_alloc_func<ThreadFromGlobalPoolImpl<true, true>::ThreadFromGlobalPoolImpl<DB::CompletedPipelineExecutor::execute()::$_0>(DB::CompletedPipelineExecutor::execute()::$_0&&)::'lambda'(), void ()>>(std::__function::__policy_storage const*) @ 0x00000000149f7a71
+12. ThreadPoolImpl<std::thread>::ThreadFromThreadPool::worker() @ 0x000000000f428ecf
+13. void* std::__thread_proxy[abi:ne190107]<std::tuple<std::unique_ptr<std::__thread_struct, std::default_delete<std::__thread_struct>>, void (ThreadPoolImpl<std::thread>::ThreadFromThreadPool::*)(), ThreadPoolImpl<std::thread>::ThreadFromThreadPool*>>(void*) @ 0x000000000f43019a
+14. ? @ 0x00007f8e98683ac3
+15. ? @ 0x00007f8e98715850
+; 1021)
+[2025-07-23T04:39:39.475+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-07-23T04:39:39.495+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-07-23T04:39:39.498+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

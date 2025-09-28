@@ -1,0 +1,32 @@
+[2025-07-23T04:58:31.057+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-07-23T04:58:31.085+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.extract_products manual__2025-07-23T04:58:29.384341+00:00 [queued]>
+[2025-07-23T04:58:31.094+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.extract_products manual__2025-07-23T04:58:29.384341+00:00 [queued]>
+[2025-07-23T04:58:31.095+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-07-23T04:58:31.114+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): extract_products> on 2025-07-23 04:58:29.384341+00:00
+[2025-07-23T04:58:31.123+0000] {standard_task_runner.py:64} INFO - Started process 1482 to run task
+[2025-07-23T04:58:31.127+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'mysql_to_clickhouse_batch_multi_table', 'extract_products', 'manual__2025-07-23T04:58:29.384341+00:00', '--job-id', '112', '--raw', '--subdir', 'DAGS_FOLDER/mysql_to_clickhouse_batch.py', '--cfg-path', '/tmp/tmpasyzkyzd']
+[2025-07-23T04:58:31.134+0000] {standard_task_runner.py:91} INFO - Job 112: Subtask extract_products
+[2025-07-23T04:58:31.208+0000] {task_command.py:426} INFO - Running <TaskInstance: mysql_to_clickhouse_batch_multi_table.extract_products manual__2025-07-23T04:58:29.384341+00:00 [running]> on host db46c2cef042
+[2025-07-23T04:58:31.314+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='mysql_to_clickhouse_batch_multi_table' AIRFLOW_CTX_TASK_ID='extract_products' AIRFLOW_CTX_EXECUTION_DATE='2025-07-23T04:58:29.384341+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-23T04:58:29.384341+00:00'
+[2025-07-23T04:58:31.316+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-07-23T04:58:31.333+0000] {logging_mixin.py:188} INFO - [Extract] Starting extraction for table: products
+[2025-07-23T04:58:31.344+0000] {base.py:84} INFO - Using connection ID 'mysql-conn' for task execution.
+[2025-07-23T04:58:31.369+0000] {warnings.py:110} WARNING - /opt/***/dags/mysql_to_clickhouse_batch.py:32: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(f"SELECT * FROM {table_name}", conn)
+
+[2025-07-23T04:58:31.381+0000] {logging_mixin.py:188} INFO - [Extract] Retrieved 3 rows from products
+[2025-07-23T04:58:31.383+0000] {logging_mixin.py:188} INFO - [Extract] Columns: ['id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at']
+[2025-07-23T04:58:31.417+0000] {logging_mixin.py:188} INFO - [Extract] Preview:
+   id       name  ...          created_at          updated_at
+0   1  Product A  ... 2025-07-22 17:45:44 2025-07-22 17:45:44
+1   2  Product B  ... 2025-07-22 17:45:44 2025-07-22 17:45:44
+2   3  Product C  ... 2025-07-22 17:45:44 2025-07-22 17:45:44
+
+[3 rows x 7 columns]
+[2025-07-23T04:58:31.427+0000] {logging_mixin.py:188} INFO - [Extract] Written to Parquet: /tmp/parquet_data/products.parquet (5.59 KB)
+[2025-07-23T04:58:31.428+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-07-23T04:58:31.429+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-07-23T04:58:31.443+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=mysql_to_clickhouse_batch_multi_table, task_id=extract_products, run_id=manual__2025-07-23T04:58:29.384341+00:00, execution_date=20250723T045829, start_date=20250723T045831, end_date=20250723T045831
+[2025-07-23T04:58:31.502+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-07-23T04:58:31.527+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-07-23T04:58:31.530+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

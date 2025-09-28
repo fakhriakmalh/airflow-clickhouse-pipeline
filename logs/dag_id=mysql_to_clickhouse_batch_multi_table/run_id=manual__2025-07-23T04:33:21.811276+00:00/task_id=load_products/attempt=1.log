@@ -1,0 +1,74 @@
+[2025-07-23T04:33:26.281+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-07-23T04:33:26.307+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:33:21.811276+00:00 [queued]>
+[2025-07-23T04:33:26.316+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:33:21.811276+00:00 [queued]>
+[2025-07-23T04:33:26.317+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-07-23T04:33:26.334+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_products> on 2025-07-23 04:33:21.811276+00:00
+[2025-07-23T04:33:26.341+0000] {standard_task_runner.py:64} INFO - Started process 855 to run task
+[2025-07-23T04:33:26.346+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'mysql_to_clickhouse_batch_multi_table', 'load_products', 'manual__2025-07-23T04:33:21.811276+00:00', '--job-id', '76', '--raw', '--subdir', 'DAGS_FOLDER/mysql_to_clickhouse_batch.py', '--cfg-path', '/tmp/tmpsc3vui3r']
+[2025-07-23T04:33:26.351+0000] {standard_task_runner.py:91} INFO - Job 76: Subtask load_products
+[2025-07-23T04:33:26.422+0000] {task_command.py:426} INFO - Running <TaskInstance: mysql_to_clickhouse_batch_multi_table.load_products manual__2025-07-23T04:33:21.811276+00:00 [running]> on host db46c2cef042
+[2025-07-23T04:33:26.525+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='mysql_to_clickhouse_batch_multi_table' AIRFLOW_CTX_TASK_ID='load_products' AIRFLOW_CTX_EXECUTION_DATE='2025-07-23T04:33:21.811276+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-23T04:33:21.811276+00:00'
+[2025-07-23T04:33:26.527+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-07-23T04:33:26.591+0000] {base.py:84} INFO - Using connection ID 'clickhouse-conn' for task execution.
+[2025-07-23T04:33:26.594+0000] {logging_mixin.py:188} INFO - [('id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'), ('id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at'), ('id', 'name', 'description', 'price', 'cost_price', 'created_at', 'updated_at')]
+[2025-07-23T04:33:26.608+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-07-23T04:33:26.609+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/base.py", line 203, in write_items
+    buf.write(s.pack(*items))
+              ^^^^^^^^^^^^^^
+struct.error: required argument is not an integer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/service.py", line 167, in write_column
+    column.write_data(items, buf)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/base.py", line 145, in write_data
+    self._write_data(items, buf)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/base.py", line 149, in _write_data
+    self.write_items(prepared, buf)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/base.py", line 206, in write_items
+    raise exceptions.StructPackException(e)
+clickhouse_driver.columns.exceptions.StructPackException: required argument is not an integer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/mysql_to_clickhouse_batch.py", line 57, in load_parquet_to_clickhouse
+    client.execute(f"INSERT INTO {table_name} VALUES", rows)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 376, in execute
+    rv = self.process_insert_query(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 607, in process_insert_query
+    rv = self.send_data(sample_block, data,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/client.py", line 660, in send_data
+    self.connection.send_data(block)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/connection.py", line 688, in send_data
+    self.block_out.write(block)
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/streams/native.py", line 48, in write
+    write_column(self.context, col_name, col_type, items,
+  File "/home/airflow/.local/lib/python3.11/site-packages/clickhouse_driver/columns/service.py", line 179, in write_column
+    raise errors.TypeMismatchError(
+clickhouse_driver.errors.TypeMismatchError: Code: 53. Type mismatch in VALUES section. Repeat query with types_check=True for detailed info. Column id: required argument is not an integer
+[2025-07-23T04:33:26.628+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=mysql_to_clickhouse_batch_multi_table, task_id=load_products, run_id=manual__2025-07-23T04:33:21.811276+00:00, execution_date=20250723T043321, start_date=20250723T043326, end_date=20250723T043326
+[2025-07-23T04:33:26.643+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 76 for task load_products (Code: 53. Type mismatch in VALUES section. Repeat query with types_check=True for detailed info. Column id: required argument is not an integer; 855)
+[2025-07-23T04:33:26.680+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-07-23T04:33:26.700+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-07-23T04:33:26.703+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

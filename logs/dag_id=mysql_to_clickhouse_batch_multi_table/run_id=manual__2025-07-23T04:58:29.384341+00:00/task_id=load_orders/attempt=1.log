@@ -1,0 +1,33 @@
+[2025-07-23T04:58:32.781+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-07-23T04:58:32.816+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_orders manual__2025-07-23T04:58:29.384341+00:00 [queued]>
+[2025-07-23T04:58:32.827+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: mysql_to_clickhouse_batch_multi_table.load_orders manual__2025-07-23T04:58:29.384341+00:00 [queued]>
+[2025-07-23T04:58:32.828+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-07-23T04:58:32.846+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_orders> on 2025-07-23 04:58:29.384341+00:00
+[2025-07-23T04:58:32.854+0000] {standard_task_runner.py:64} INFO - Started process 1489 to run task
+[2025-07-23T04:58:32.858+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'mysql_to_clickhouse_batch_multi_table', 'load_orders', 'manual__2025-07-23T04:58:29.384341+00:00', '--job-id', '114', '--raw', '--subdir', 'DAGS_FOLDER/mysql_to_clickhouse_batch.py', '--cfg-path', '/tmp/tmpojmz_7e6']
+[2025-07-23T04:58:32.863+0000] {standard_task_runner.py:91} INFO - Job 114: Subtask load_orders
+[2025-07-23T04:58:32.925+0000] {task_command.py:426} INFO - Running <TaskInstance: mysql_to_clickhouse_batch_multi_table.load_orders manual__2025-07-23T04:58:29.384341+00:00 [running]> on host db46c2cef042
+[2025-07-23T04:58:33.030+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='mysql_to_clickhouse_batch_multi_table' AIRFLOW_CTX_TASK_ID='load_orders' AIRFLOW_CTX_EXECUTION_DATE='2025-07-23T04:58:29.384341+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-07-23T04:58:29.384341+00:00'
+[2025-07-23T04:58:33.031+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-07-23T04:58:33.047+0000] {logging_mixin.py:188} INFO - [Load] Loading data from: /tmp/parquet_data/orders.parquet
+[2025-07-23T04:58:33.077+0000] {logging_mixin.py:188} INFO - [Load] Preparing to load 2 rows into ClickHouse
+[2025-07-23T04:58:33.077+0000] {logging_mixin.py:188} INFO - [Load] Columns: ['id', 'customer_name', 'status', 'total_amount', 'created_at', 'updated_at']
+[2025-07-23T04:58:33.095+0000] {logging_mixin.py:188} INFO - [Load] First 5 rows:
+   id customer_name  ...          created_at          updated_at
+0   1      John Doe  ... 2025-07-22 17:45:46 2025-07-22 17:45:46
+1   2    Jane Smith  ... 2025-07-22 17:45:46 2025-07-22 17:45:46
+
+[2 rows x 6 columns]
+[2025-07-23T04:58:33.106+0000] {base.py:84} INFO - Using connection ID 'clickhouse-conn' for task execution.
+[2025-07-23T04:58:33.113+0000] {logging_mixin.py:188} INFO - [Load] Executing query:
+[2025-07-23T04:58:33.113+0000] {logging_mixin.py:188} INFO - INSERT INTO orders (id, customer_name, status, total_amount, created_at, updated_at) VALUES
+[2025-07-23T04:58:33.114+0000] {logging_mixin.py:188} INFO - [Load] Executing with sample data:
+[2025-07-23T04:58:33.115+0000] {logging_mixin.py:188} INFO - (1, 'John Doe', 'completed', 59.98, Timestamp('2025-07-22 17:45:46'), Timestamp('2025-07-22 17:45:46'))
+[2025-07-23T04:58:33.115+0000] {logging_mixin.py:188} INFO - (2, 'Jane Smith', 'pending', 29.99, Timestamp('2025-07-22 17:45:46'), Timestamp('2025-07-22 17:45:46'))
+[2025-07-23T04:58:33.149+0000] {logging_mixin.py:188} INFO - [Load] Successfully inserted and removed file: /tmp/parquet_data/orders.parquet
+[2025-07-23T04:58:33.150+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-07-23T04:58:33.151+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-07-23T04:58:33.161+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=mysql_to_clickhouse_batch_multi_table, task_id=load_orders, run_id=manual__2025-07-23T04:58:29.384341+00:00, execution_date=20250723T045829, start_date=20250723T045832, end_date=20250723T045833
+[2025-07-23T04:58:33.193+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-07-23T04:58:33.222+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-07-23T04:58:33.225+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
